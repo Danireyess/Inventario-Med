@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro Inteligente por QR</title>
+</head>
+<body>
+
+    <h1>Registro de Clase</h1>
+    <h2 id="mensaje_salon">Cargando salón...</h2> 
+
+    <form action="#" method="POST">
+        
+        <fieldset>
+            <legend>Tus Datos</legend>
+            <label for="profesor">Nombre del Profesor:</label>
+            <input type="text" id="profesor" name="profesor" placeholder="Ej. Juan Pérez" required>
+        </fieldset>
+
+        <br>
+
+        <fieldset>
+            <legend>Detalles de la sesión</legend>
+            
+            <label>Materiales usados:</label><br>
+            <label><input type="checkbox" name="material" value="proyector"> Proyector</label><br>
+            <label><input type="checkbox" name="material" value="clima"> Clima</label><br>
+            
+            <br>
+            <label for="total_alumnos">Alumnos presentes:</label>
+            <input type="number" id="total_alumnos" name="total_alumnos" min="0" placeholder="Ej. 25">
+        </fieldset>
+
+        <br>
+
+        <input type="hidden" id="salon" name="salon">
+        <input type="hidden" id="hora_entrada" name="hora_entrada">
+
+        <button type="submit">Iniciar / Registrar Clase</button>
+    </form>
+
+    <script>
+        // 1. Leer el enlace para saber qué salón es
+        const parametros = new URLSearchParams(window.location.search);
+        const numeroSalon = parametros.get('salon'); // Busca el texto "?salon=X"
+
+        // 2. Si encontró el salón en el enlace, lo guarda en secreto y lo muestra en el título
+        if (numeroSalon) {
+            document.getElementById('salon').value = numeroSalon;
+            document.getElementById('mensaje_salon').innerText = "Estás en el Salón " + numeroSalon;
+        } else {
+            document.getElementById('mensaje_salon').innerText = "Error: Escanea el QR del salón.";
+        }
+
+        // 3. Capturar la hora exacta de entrada en automático
+        const ahora = new Date();
+        // Le damos formato de hora y minutos (ej. 09:05)
+        const horaFormateada = ahora.getHours().toString().padStart(2, '0') + ":" + 
+                               ahora.getMinutes().toString().padStart(2, '0');
+        
+        document.getElementById('hora_entrada').value = horaFormateada;
+    </script>
+
+</body>
+</html>
